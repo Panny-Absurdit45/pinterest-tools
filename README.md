@@ -1,4 +1,4 @@
-# <img src="icon128.png" width="32" alt="Icon"> Pinterest Tools
+# <img src="icon128.png" width="40" alt="Icon"> Pinterest Tools
 
 I like collecting pins, so I put a few tools I wanted into one side panel.
 
