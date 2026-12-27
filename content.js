@@ -44,8 +44,11 @@
 
   // ---- Selection ----
   const style = document.createElement('style');
+  // Neon green cover (50% opacity) with a thick solid border, exactly as big as the pin.
   style.textContent =
-    '.pt-selected{outline:4px solid #00c853 !important;outline-offset:-4px;border-radius:16px} .pt-selected img{opacity:.7}';
+    '.pt-selected{position:relative !important} ' +
+    '.pt-selected::after{content:"";position:absolute;inset:0;box-sizing:border-box;border:8px solid #39ff14;' +
+    'border-radius:16px;background:rgba(57,255,20,.5);pointer-events:none;z-index:100}';
   document.documentElement.append(style);
 
   function paint() {
