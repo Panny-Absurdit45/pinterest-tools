@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pinterest Tools</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; font-size: 13px; }
+    fieldset { border: 1px solid #ccc; border-radius: 10px; margin: 0 0 12px; padding: 10px; }
+    legend { font-weight: 700; color: #c4001f; }
+    label { display: block; margin-bottom: 6px; }
+    input[type="text"], select { width: 100%; box-sizing: border-box; padding: 6px; }
+    button { width: 100%; padding: 9px; margin-top: 6px; border: 1px solid #111; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
+    button.main { background: #e60023; border-color: #e60023; color: #fff; }
+    button:disabled { opacity: .45; cursor: default; }
+    #status { position: sticky; bottom: 0; background: #111; color: #fff; padding: 10px; border-radius: 8px; white-space: pre-line; }
+    #stop { background: #333; color: #fff; }
+  </style>
+</head>
+<body>
+  <fieldset>
+    <legend>Image download</legend>
+    <label>Folder inside Downloads <input type="text" id="folder" value="Pinterest"></label>
+    <label>Number of new pins
+      <select id="limit">
+        <option>5</option><option>10</option><option selected>20</option><option>30</option><option>50</option>
+        <option value="0">All</option>
+      </select>
+    </label>
+    <button class="main job" id="download">Download from this page</button>
+    <button id="export">Export history (CSV)</button>
+    <label>Import history <input type="file" id="import" accept=".csv,.json,.txt"></label>
+    <button id="reset">Clear history</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Board PDF</legend>
+    <button class="main job" id="pdf">Make PDF (open the board first)</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Save to another board</legend>
+    <label><input type="checkbox" id="selectMode"> Selection mode (click the pins)</label>
+    <div id="count">0 pins selected</div>
+    <button id="clear">Deselect all</button>
+    <button id="loadBoards">Load my boards</button>
+    <label>Board <select id="board"></select></label>
+    <label>Section <select id="section"></select></label>
+    <button class="main job" id="save">Save selected</button>
+  </fieldset>
+
+  <div id="status" role="status">Ready.</div>
+  <button id="stop" hidden>Stop</button>
+
+  <script src="pdf.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

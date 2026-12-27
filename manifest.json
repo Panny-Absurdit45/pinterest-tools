@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest Tools",
+  "version": "2.0.0",
+  "description": "Download pins, make board PDFs and save selected pins to another board.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "storage", "downloads"],
+  "host_permissions": [
+    "https://*.pinterest.com/*",
+    "https://*.pinterest.it/*",
+    "https://i.pinimg.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_icon": "icon128.png", "default_title": "Pinterest Tools" },
+  "icons": { "128": "icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.pinterest.com/*", "https://*.pinterest.it/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
