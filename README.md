@@ -1,4 +1,4 @@
-# Pinterest Tools
+# ![Icon](icon128.png) Pinterest Tools
 
 I like collecting pins, so I put a few tools I wanted into one side panel.
 
